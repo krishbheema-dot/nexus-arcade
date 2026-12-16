@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARCADE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <header class="navbar">
+    <a href="#" class="logo">NEXUS<span>ARCADE</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#categories">Categories</a>
+    </nav>
+    <button class="profile-btn">PLAYER</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR NEXT LEVEL STARTS HERE</span>
+        <h1>ENTER THE<br><span>ARCADE.</span></h1>
+        <p>Discover games. Challenge yourself. Become legendary.</p>
+        <a href="#games" class="play-btn">EXPLORE GAMES ↗</a>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="core">N</div>
+      </div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DISCOVER YOUR NEXT GAME</span>
+          <h2>FEATURED GAMES</h2>
+        </div>
+        <input id="search" type="search" placeholder="Search games...">
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="categories" id="categories">
+      <span class="eyebrow">FIND YOUR STYLE</span>
+      <h2>CHOOSE YOUR ARENA</h2>
+      <div class="category-grid">
+        <button data-category="Action">⚔️ Action</button>
+        <button data-category="Arcade">🕹️ Arcade</button>
+        <button data-category="Puzzle">🧩 Puzzle</button>
+        <button data-category="Racing">🏎️ Racing</button>
+        <button data-category="All">🌌 All Games</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    NEXUS ARCADE © 2026 — LEVEL UP YOUR WORLD.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
