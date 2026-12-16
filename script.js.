@@ -1,0 +1,129 @@
+
+const games = [
+  {
+    name: "Neon Runner",
+    category: "Arcade",
+    icon: "🏃",
+    description: "Run through a futuristic neon world.",
+    url: "https://plays.org/"
+  },
+  {
+    name: "Space Battle",
+    category: "Action",
+    icon: "🚀",
+    description: "Explore the universe and survive.",
+    url: "https://www.crazygames.com/"
+  },
+  {
+    name: "Speed Racer",
+    category: "Racing",
+    icon: "🏎️",
+    description: "Race against the clock.",
+    url: "https://www.miniplay.com/"
+  },
+  {
+    name: "Brain Quest",
+    category: "Puzzle",
+    icon: "🧩",
+    description: "Challenge your brain with puzzles.",
+    url: "https://www.puzzle-games.com/"
+  },
+  {
+    name: "Pixel Adventure",
+    category: "Arcade",
+    icon: "👾",
+    description: "Discover a world of pixel adventures.",
+    url: "https://www.gamepix.com/"
+  },
+  {
+    name: "Battle Arena",
+    category: "Action",
+    icon: "⚔️",
+    description: "Enter the ultimate battle arena.",
+    url: "https://poki.com/"
+  }
+];
+
+const gameGrid = document.getElementById("gameGrid");
+const searchInput = document.getElementById("search");
+
+let activeCategory = "All";
+
+function renderGames() {
+  const search = searchInput.value.toLowerCase();
+
+  const filteredGames = games.filter(game => {
+    const matchesSearch =
+      game.name.toLowerCase().includes(search) ||
+      game.category.toLowerCase().includes(search);
+
+    const matchesCategory =
+      activeCategory === "All" ||
+      game.category === activeCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  gameGrid.innerHTML = "";
+
+  if (filteredGames.length === 0) {
+    gameGrid.innerHTML =
+      '<p style="color:#aaa">No games found. Try another search.</p>';
+    return;
+  }
+
+  filteredGames.forEach(game => {
+    const card = document.createElement("article");
+    card.className = "game-card";
+
+    card.innerHTML = `
+      <div class="game-art">${game.icon}</div>
+      <div class="game-info">
+        <h3>${game.name}</h3>
+        <p>${game.description}</p>
+        <button type="button">PLAY NOW ↗</button>
+      </div>
+    `;
+
+    card.querySelector("button").addEventListener("click", () => {
+      launchGame(game);
+    });
+
+    gameGrid.appendChild(card);
+  });
+}
+
+function launchGame(game) {
+  const recent = JSON.parse(
+    localStorage.getItem("recentGames") || "[]"
+  );
+
+  const updated = [
+    game.name,
+    ...recent.filter(name => name !== game.name)
+  ].slice(0, 10);
+
+  localStorage.setItem("recentGames", JSON.stringify(updated));
+
+  window.open(game.url, "_blank", "noopener,noreferrer");
+}
+
+searchInput.addEventListener("input", renderGames);
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.category;
+    renderGames();
+
+    document.querySelectorAll("[data-category]").forEach(item => {
+      item.style.borderColor =
+        item === button ? "#00f5ff" : "#ffffff18";
+    });
+
+    document.getElementById("games").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
+
+renderGames();
